@@ -68,6 +68,24 @@ tfoot td.cd{background:#ccc;position:sticky;left:200px;z-index:2}
 .rt tr:nth-child(even) td{background:#f5f5f5}
 .rt .tr2 td{background:#bbdefb!important;color:#0d47a1!important;font-weight:700}
 .z{color:#ddd}
+td.cout{background:repeating-linear-gradient(45deg,#eee,#eee 3px,#ccc 3px,#ccc 5px)!important}
+.left-tag{color:#b71c1c;font-weight:400;font-size:8px}
+.btn-emp,.btn-an{background:#e3f2fd;color:#0d47a1;border-color:#1565C0}
+a.btn-an{font-size:10px;padding:2px 6px;border-radius:2px;border:1px solid #1565C0;height:20px;line-height:14px;text-decoration:none;white-space:nowrap}
+.save-ind.err{color:#c00;font-weight:700}
+.md.emd{width:760px;max-width:96vw;max-height:90vh;display:flex;flex-direction:column}
+.eform{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;background:#f5f5f5;border:1px solid #ccc;border-radius:4px;padding:8px;margin-bottom:.4rem}
+.eform label{display:flex;flex-direction:column;gap:2px;font-size:9px;color:#444}
+.eform input,.eform select{height:24px;font-size:11px}
+.eform input[type=text]{width:230px}
+.eform input[type=date]{border:1px solid #999;border-radius:2px;padding:2px 5px;font-family:inherit}
+.eform button{height:24px}
+.eform b{width:100%;font-size:11px}
+.elist{overflow:auto;flex:1;border:1px solid #999;margin-bottom:.5rem}
+.elist .rt{table-layout:auto}
+.elist .rt td{white-space:nowrap}
+.elist .rt td.ln{white-space:normal}
+.elist tr.gone td{color:#888}
 </style></head><body>
 <div class="app">
 <div class="logobar">
@@ -76,9 +94,12 @@ tfoot td.cd{background:#ccc;position:sticky;left:200px;z-index:2}
   <img src="data:image/png;base64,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" alt="ATF"/>
 </div>
 <div class="header">
-  <div class="title">Calendar Concedii — DEP. RECONDITIONARI 2026</div>
+  <div class="title">Calendar Concedii — DEP. RECONDITIONARI <span id="ty"></span></div>
   <div class="controls">
+    <a class="btn-an" href="2026.html">📅 Calendar 2026</a>
+    <select id="ys" title="Anul"></select>
     <select id="ms"></select>
+    <button class="btn-emp" onclick="openEmp()">👥 Angajați</button>
     <button class="btn-unlock" onclick="openUnlockGlobal()">🔒 Deblocare</button>
     <button class="btn-export" onclick="exportXL()">⬇ Excel</button>
     <span class="save-ind" id="si"></span>
@@ -94,6 +115,7 @@ tfoot td.cd{background:#ccc;position:sticky;left:200px;z-index:2}
     <option value="CASETE">CASETE</option>
   </select>
   <button onclick="clearF()">✕</button>
+  <label><input type="checkbox" id="fLeft" onchange="applyF()"/> Arată și angajații plecați</label>
 </div>
 <div class="legend">
   <div class="leg"><div class="ld bco">CO</div>Concediu</div>
@@ -102,6 +124,7 @@ tfoot td.cd{background:#ccc;position:sticky;left:200px;z-index:2}
   <div class="leg"><div class="ld bzero">0</div>Absent</div>
   <div class="leg"><div class="ld bh5">0.5</div>Jum.zi</div>
   <div class="leg"><div class="ld bzl">ZL</div>Liber legal</div>
+  <div class="leg"><div class="ld cout" style="background:repeating-linear-gradient(45deg,#eee,#eee 3px,#ccc 3px,#ccc 5px)"></div>Nu era angajat</div>
 </div>
 <p class="hint">☁️ Salvare automată în cloud · sincronizare în timp real între toți utilizatorii.</p>
 <div class="tw"><table id="tbl"></table></div>
@@ -117,6 +140,23 @@ tfoot td.cd{background:#ccc;position:sticky;left:200px;z-index:2}
     <button onclick="closeM()">Anulează</button>
     <button class="bp" onclick="confirmPw()">Confirmă</button>
   </div>
+</div>
+</div>
+<div class="mb" id="emodal">
+<div class="md emd">
+  <h3>👥 Angajați</h3>
+  <div class="eform">
+    <b id="eft"></b>
+    <label>Nume și prenume<input type="text" id="en" maxlength="80"/></label>
+    <label>Departament<select id="ed"><option>TURBO</option><option>DPF</option><option>CASETE</option></select></label>
+    <label>Angajat din data de<input type="date" id="es"/></label>
+    <label>Nu mai lucrează din data de<input type="date" id="ee"/></label>
+    <button class="bp" id="esave" onclick="saveEmp()">Salvează</button>
+    <button onclick="editEmp(null)">Renunță</button>
+    <div class="mf" id="ef" style="width:100%;margin:0"></div>
+  </div>
+  <div class="elist" id="elist"></div>
+  <div class="mbb"><button onclick="closeEmp()">Închide</button></div>
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -154,25 +194,80 @@ window._mgrLogin = async (pw) => {
 window._mgrLogout = () => signOut(auth);
 </script>
 <script>
-const LS_KEY="concedii2026";
+const YEARS=[2026,2027];
+// Sărbători legale care cad în timpul săptămânii (luna 0 = ianuarie)
+const HOL={
+  2026:{0:[1,2,6,7],3:[10,13],4:[1],5:[1],10:[30],11:[1,25]},
+  2027:{0:[1,6,7],3:[30],4:[3],5:[1,21],10:[30],11:[1]}
+};
+let Y=2027;
+// 2026 se modifică doar din pagina 2026.html; aici se poate doar vedea.
+function ro(){return Y===2026;}
 const MONTHS=["Ianuarie","Februarie","Martie","Aprilie","Mai","Iunie","Iulie","August","Septembrie","Octombrie","Noiembrie","Decembrie"];
-const DIM=[31,28,31,30,31,30,31,31,30,31,30,31];
+let DIM=[];
+function setDim(){DIM=MONTHS.map((_,m)=>new Date(Y,m+1,0).getDate());}
+setDim();
 const BGC={"CO":"bco","CM":"bcm","AN":"ban","0":"bzero","0.5":"bh5","ZL":"bzl"};
 const VALID=["CO","CM","AN","0","0.5","ZL"];
 const WN=200,WD=52,WC=22,WT=22;
 
-const EMP=[{"d": "TURBO", "n": "ALEXE CALIN"}, {"d": "TURBO", "n": "BULEANDRA RAZVAN-CONSTANTIN"}, {"d": "TURBO", "n": "CHIRAN TASEL-PAUL"}, {"d": "TURBO", "n": "MANEA CATALIN-ALEXANDRU"}, {"d": "TURBO", "n": "NETU DOREL-GEORGEL"}, {"d": "TURBO", "n": "PAVEL IOAN"}, {"d": "TURBO", "n": "PENE ALEXANDRU"}, {"d": "TURBO", "n": "STOIAN MARIUS-CATALIN"}, {"d": "TURBO", "n": "VATU CORNEL-ALEXANDRU"}, {"d": "TURBO", "n": "GRUIA DANIEL-LUCIAN"}, {"d": "TURBO", "n": "COSTEA ADRIAN NICOLAE"}, {"d": "TURBO", "n": "STOICAN FLORIN"}, {"d": "TURBO", "n": "MOSES DAMITH RUWAN SILVA"}, {"d": "TURBO", "n": "BILA IULIAN-MARIAN"}, {"d": "TURBO", "n": "PARASCHIV NICOLAE-IULIAN"}, {"d": "DPF", "n": "OPREA COSTINEL"}, {"d": "CASETE", "n": "MARDARE CORNEL"}, {"d": "CASETE", "n": "DOBRE MARIUS"}, {"d": "CASETE", "n": "DOROBANTU FLORENTIN-DANIEL"}, {"d": "CASETE", "n": "MURGASEANU BOGDAN-LAURENTIU"}, {"d": "CASETE", "n": "NEACSA GHEORGHE-PAUL"}, {"d": "CASETE", "n": "NEDELCIU SORIN-NICUSOR"}, {"d": "CASETE", "n": "SOARE NICOLAE"}, {"d": "CASETE", "n": "STOICA CRISTIAN-DUMITRU"}, {"d": "CASETE", "n": "VASILE MARIAN-CLAUDIU"}, {"d": "CASETE", "n": "VILCIU VICTOR-MIHAIL"}, {"d": "CASETE", "n": "MANEA COSTEL JEAN"}, {"d": "CASETE", "n": "BELDIANU CRISTIAN ALEXANDRU"}, {"d": "CASETE", "n": "DINCA DORU DUMITRU"}, {"d": "CASETE", "n": "NEICU SORIN-ADRIAN"}, {"d": "TURBO", "n": "ISURU SANDEEPA JASIN ARACHCHIGE"}, {"d": "DPF", "n": "GALKANDA ARACHCHIGE CHAMARA MADUSANKA"}, {"d": "CASETE", "n": "GINNALIYAGAMA ACHARIGE CHANDIMA IRESH GINNALIYAGAMA"}];
+// Lista de bază; modificările din ecranul „Angajați” se salvează separat, în cloud la „angajati”.
+// Nu schimba ordinea: datele de concediu sunt legate de poziția din listă.
+const BASE_EMP=[{"d": "TURBO", "n": "ALEXE CALIN"}, {"d": "TURBO", "n": "BULEANDRA RAZVAN-CONSTANTIN"}, {"d": "TURBO", "n": "CHIRAN TASEL-PAUL"}, {"d": "TURBO", "n": "MANEA CATALIN-ALEXANDRU"}, {"d": "TURBO", "n": "NETU DOREL-GEORGEL"}, {"d": "TURBO", "n": "PAVEL IOAN"}, {"d": "TURBO", "n": "PENE ALEXANDRU"}, {"d": "TURBO", "n": "STOIAN MARIUS-CATALIN"}, {"d": "TURBO", "n": "VATU CORNEL-ALEXANDRU"}, {"d": "TURBO", "n": "GRUIA DANIEL-LUCIAN"}, {"d": "TURBO", "n": "COSTEA ADRIAN NICOLAE"}, {"d": "TURBO", "n": "STOICAN FLORIN"}, {"d": "TURBO", "n": "MOSES DAMITH RUWAN SILVA"}, {"d": "TURBO", "n": "BILA IULIAN-MARIAN"}, {"d": "TURBO", "n": "PARASCHIV NICOLAE-IULIAN"}, {"d": "DPF", "n": "OPREA COSTINEL"}, {"d": "CASETE", "n": "MARDARE CORNEL"}, {"d": "CASETE", "n": "DOBRE MARIUS"}, {"d": "CASETE", "n": "DOROBANTU FLORENTIN-DANIEL"}, {"d": "CASETE", "n": "MURGASEANU BOGDAN-LAURENTIU"}, {"d": "CASETE", "n": "NEACSA GHEORGHE-PAUL"}, {"d": "CASETE", "n": "NEDELCIU SORIN-NICUSOR"}, {"d": "CASETE", "n": "SOARE NICOLAE"}, {"d": "CASETE", "n": "STOICA CRISTIAN-DUMITRU"}, {"d": "CASETE", "n": "VASILE MARIAN-CLAUDIU"}, {"d": "CASETE", "n": "VILCIU VICTOR-MIHAIL"}, {"d": "CASETE", "n": "MANEA COSTEL JEAN"}, {"d": "CASETE", "n": "BELDIANU CRISTIAN ALEXANDRU"}, {"d": "CASETE", "n": "DINCA DORU DUMITRU"}, {"d": "CASETE", "n": "NEICU SORIN-ADRIAN"}, {"d": "TURBO", "n": "ISURU SANDEEPA JASIN ARACHCHIGE"}, {"d": "DPF", "n": "GALKANDA ARACHCHIGE CHAMARA MADUSANKA"}, {"d": "CASETE", "n": "GINNALIYAGAMA ACHARIGE CHANDIMA IRESH GINNALIYAGAMA"}];
+// Datele inițiale pentru 2026
 const EXCEL_DATA={"0": {"0": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["CO",8],["CO",9],["CO",23]],"1": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["CO",27]],"2": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["CO",21]],"3": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7]],"4": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7]],"5": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7]],"6": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["CO",12]],"7": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["CO",8],["CO",23]],"8": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["0.5",12],["CO",28]],"9": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7]],"10": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["CO",16],["CO",19]],"11": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["CO",16]],"12": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["CO",8],["CO",9],["CO",12],["CO",13],["CO",14]],"13": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["0.5",8],["CO",20],["0.5",30]],"14": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["0.5",23]],"15": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7]],"16": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["CO",9],["CO",15],["CO",16]],"17": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["CO",29],["CO",30]],"18": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["0.5",20]],"19": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["0.5",22],["0.5",29]],"20": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["CO",16],["CO",19],["CO",20]],"21": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["CO",8],["CO",9],["0.5",16]],"22": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["CO",28]],"23": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["0.5",19],["CO",21]],"24": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["0.5",14],["CM",19],["CM",20],["CM",21],["CM",22],["CM",23],["CM",26],["CM",27],["CM",28],["CM",29],["CM",30]],"25": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["CO",12]],"26": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["CO",9],["0.5",16],["CO",23],["0.5",26],["CO",27]],"27": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7],["CO",19]],"28": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7]],"29": [["ZL",1],["ZL",2],["CO",5],["ZL",6],["ZL",7]],"30": [["ZL",1],["ZL",2],["ZL",6],["ZL",7]],"31": [["ZL",1],["ZL",2],["ZL",6],["ZL",7]],"32": [["ZL",1],["ZL",2],["ZL",6],["ZL",7]]},"1": {"0": [["CO",10]],"1": [["CO",16],["CO",17],["CO",18],["CO",19],["CO",20]],"2": [["CO",16]],"4": [["CO",27]],"9": [["CO",6]],"10": [["CO",6],["CO",13],["CO",24]],"11": [["0.5",24]],"13": [["CO",13],["CO",18],["0.5",26]],"14": [["CO",19]],"15": [["CO",6]],"16": [["CO",16],["CO",25],["CO",26]],"18": [["CO",9],["CO",19]],"19": [["CO",13]],"20": [["CO",20],["CO",23],["CO",24],["CO",25],["CO",26],["CO",27]],"21": [["0.5",2],["0.5",17],["CO",25]],"23": [["CO",9]],"24": [["CM",2],["CM",3],["CM",4],["CM",5],["CM",6],["CM",9],["CM",10],["CM",11],["CM",12],["CM",13],["CM",16],["CM",17],["CM",18],["CM",19],["CM",20],["CM",23],["CM",24],["CM",25],["CM",26],["CO",27]],"25": [["0.5",5],["CO",6]],"26": [["CO",5],["CO",18]]},"2": {"1": [["CO",11]],"2": [["0.5",27]],"7": [["0.5",19],["CO",20],["0.5",26],["CO",27]],"8": [["CO",30],["CO",31]],"9": [["CO",6],["0.5",12]],"10": [["CO",9],["CO",10],["CO",17],["0.5",18],["CM",19],["CM",20],["CM",23],["CM",24],["CM",25],["CM",26],["CM",27],["CM",30],["CM",31]],"11": [["CO",2],["CO",3],["CO",4]],"12": [["CO",2],["CO",3],["CO",4],["CO",5],["CO",6],["CO",9],["CO",10],["CO",11],["CO",12],["CO",13],["CO",16],["CO",17],["CO",18],["CO",19],["CO",20],["CO",23],["CO",24],["CO",25],["CO",26],["CO",27],["CO",30],["CO",31]],"13": [["CO",5],["AN",17]],"14": [["CO",3],["CO",31]],"15": [["0.5",13]],"16": [["CO",20],["CO",23]],"17": [["0.5",18]],"18": [["0.5",3],["CO",30]],"19": [["0.5",4],["0.5",12],["CO",30]],"21": [["0.5",13]],"22": [["CO",9],["CO",30]],"24": [["CM",2],["CM",3],["CM",4],["CM",5],["CM",6],["CO",30]],"25": [["CO",10],["CO",16],["0.5",18],["CO",27],["CO",30],["CO",31]],"26": [["CO",25],["CO",30]],"28": [["CO",27],["CO",30]],"29": [["CO",18],["CO",19],["CO",20],["CO",26],["CO",27]],"30": [["CO",5]]},"3": {"0": [["ZL",10],["ZL",13],["CO",14]],"1": [["0.5",9],["ZL",10],["ZL",13],["CO",22]],"2": [["ZL",10],["ZL",13],["CO",14],["CO",20],["0.5",28]],"3": [["ZL",10],["ZL",13],["CO",14]],"4": [["ZL",10],["ZL",13]],"5": [["ZL",10],["ZL",13]],"6": [["ZL",10],["ZL",13],["CO",14]],"7": [["0.5",2],["CO",3],["0.5",9],["ZL",10],["ZL",13],["CO",14],["CO",24]],"8": [["0.5",6],["CO",8],["ZL",10],["ZL",13],["CO",28],["0.5",29]],"9": [["ZL",10],["ZL",13]],"10": [["CO",6],["CO",8],["ZL",10],["ZL",13],["CO",17],["CO",20],["CO",21],["CO",29],["CO",30]],"11": [["0.5",2],["ZL",10],["ZL",13]],"12": [["CO",1],["CO",2],["CO",3],["CO",6],["CO",7],["CO",8],["CO",9],["ZL",10],["ZL",13],["CO",14],["CO",15],["CO",16],["CO",17]],"13": [["ZL",10],["ZL",13]],"14": [["0.5",3],["ZL",10],["ZL",13],["CO",24]],"15": [["ZL",10],["ZL",13],["CO",14]],"16": [["0.5",1],["ZL",10],["ZL",13],["CO",24]],"17": [["CO",7],["0.5",8],["CO",9],["ZL",10],["ZL",13]],"18": [["ZL",10],["ZL",13],["CO",14],["CO",15],["0.5",22]],"19": [["CO",9],["ZL",10],["ZL",13]],"20": [["ZL",10],["ZL",13],["CO",20]],"21": [["ZL",10],["ZL",13],["CO",14],["CO",27]],"22": [["ZL",10],["ZL",13],["CO",14]],"23": [["ZL",10],["ZL",13],["CO",14],["CO",20]],"24": [["ZL",10],["ZL",13]],"25": [["CO",1],["CO",2],["CO",3],["ZL",10],["ZL",13]],"26": [["CO",2],["CO",3],["ZL",10],["ZL",13],["0.5",14],["CO",17]],"27": [["ZL",10],["ZL",13]],"28": [["ZL",10],["ZL",13],["CO",14],["CO",21]],"29": [["ZL",10],["ZL",13],["CO",16],["CO",17]],"30": [["CO",3],["CO",16]],"31": [["ZL",10],["ZL",13]],"32": [["ZL",10],["ZL",13]]},"4": {"0": [["ZL",1]],"1": [["ZL",1]],"2": [["ZL",1]],"3": [["ZL",1]],"4": [["ZL",1]],"5": [["ZL",1]],"6": [["ZL",1]],"7": [["ZL",1]],"8": [["ZL",1]],"9": [["ZL",1]],"10": [["ZL",1]],"11": [["ZL",1]],"12": [["ZL",1]],"13": [["ZL",1]],"14": [["ZL",1]],"15": [["ZL",1]],"16": [["ZL",1]],"17": [["ZL",1]],"18": [["ZL",1]],"19": [["ZL",1],["CO",4]],"20": [["ZL",1]],"21": [["ZL",1]],"22": [["ZL",1]],"23": [["ZL",1]],"24": [["ZL",1]],"25": [["ZL",1]],"26": [["ZL",1]],"27": [["ZL",1]],"28": [["ZL",1]],"29": [["ZL",1]],"31": [["ZL",1]],"32": [["ZL",1]]},"5": {"0": [["ZL",1]],"1": [["ZL",1]],"2": [["ZL",1]],"3": [["ZL",1]],"4": [["ZL",1]],"5": [["ZL",1]],"6": [["ZL",1]],"7": [["ZL",1]],"8": [["ZL",1]],"9": [["ZL",1]],"10": [["ZL",1]],"11": [["ZL",1]],"12": [["ZL",1]],"13": [["ZL",1]],"14": [["ZL",1]],"15": [["ZL",1]],"16": [["ZL",1]],"17": [["ZL",1]],"18": [["ZL",1]],"19": [["ZL",1]],"20": [["ZL",1]],"21": [["ZL",1]],"22": [["ZL",1]],"23": [["ZL",1]],"24": [["ZL",1]],"25": [["ZL",1]],"26": [["ZL",1]],"27": [["ZL",1]],"28": [["ZL",1]],"29": [["ZL",1]],"31": [["ZL",1]],"32": [["ZL",1]]},"6": {"22": [["CO",6],["CO",7],["CO",8],["CO",9],["CO",10],["CO",15],["CO",16],["CO",17]],"27": [["CO",8],["CO",9],["CO",10],["CO",13],["CO",14]]},"7": {"21": [["CO",5],["CO",6],["CO",7],["CO",10],["CO",11],["CO",12],["CO",13],["CO",14]]},"8": {},"9": {},"10": {"0": [["ZL",30]],"1": [["ZL",30]],"2": [["ZL",30]],"3": [["ZL",30]],"4": [["ZL",30]],"5": [["ZL",30]],"6": [["ZL",30]],"7": [["ZL",30]],"8": [["ZL",30]],"9": [["ZL",30]],"10": [["ZL",30]],"11": [["ZL",30]],"12": [["ZL",30]],"13": [["ZL",30]],"14": [["ZL",30]],"15": [["ZL",30]],"16": [["ZL",30]],"17": [["ZL",30]],"18": [["ZL",30]],"19": [["ZL",30]],"20": [["ZL",30]],"21": [["ZL",30]],"22": [["ZL",30]],"23": [["ZL",30]],"24": [["ZL",30]],"25": [["ZL",30]],"26": [["ZL",30]],"27": [["ZL",30]],"28": [["ZL",30]],"29": [["ZL",30]],"30": [["ZL",30]],"31": [["ZL",30]],"32": [["ZL",30]]},"11": {"0": [["ZL",1],["ZL",25]],"1": [["ZL",1],["ZL",25]],"2": [["ZL",1],["ZL",25]],"3": [["ZL",1],["ZL",25]],"4": [["ZL",1],["ZL",25]],"5": [["ZL",1],["ZL",25]],"6": [["ZL",1],["ZL",25]],"7": [["ZL",1],["ZL",25]],"8": [["ZL",1],["ZL",25]],"9": [["ZL",1],["ZL",25]],"10": [["ZL",1],["ZL",25]],"11": [["ZL",1],["ZL",25]],"12": [["ZL",1],["ZL",25]],"13": [["ZL",1],["ZL",25]],"14": [["ZL",1],["ZL",25]],"15": [["ZL",1],["ZL",25]],"16": [["ZL",1],["ZL",25]],"17": [["ZL",1],["ZL",25]],"18": [["ZL",1],["ZL",25]],"19": [["ZL",1],["ZL",25]],"20": [["ZL",1],["ZL",25]],"21": [["ZL",1],["ZL",25]],"22": [["ZL",1],["ZL",25]],"23": [["ZL",1],["ZL",25]],"24": [["ZL",1],["ZL",25]],"25": [["ZL",1],["ZL",25]],"26": [["ZL",1],["ZL",25]],"27": [["ZL",1],["ZL",25]],"28": [["ZL",1],["ZL",25]],"29": [["ZL",1],["ZL",25]],"30": [["ZL",1],["ZL",25]],"31": [["ZL",1],["ZL",25]],"32": [["ZL",1],["ZL",25]]}};
 
 function k(m,r,d){return m+"_"+r+"_"+d}
-function getWE(m){const w=[];for(let i=1;i<=DIM[m];i++){const dw=new Date(2026,m,i).getDay();if(dw===0||dw===6)w.push(i);}return w;}
+function getWE(m){const w=[];for(let i=1;i<=DIM[m];i++){const dw=new Date(Y,m,i).getDay();if(dw===0||dw===6)w.push(i);}return w;}
 
-// S = values, L = locked
+// ===== ANGAJAȚI =====
+let EMP=[], empOv={};
+function iso(y,m,d){return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");}
+function today(){const n=new Date();return iso(n.getFullYear(),n.getMonth(),n.getDate());}
+function fmtD(s){return s?s.split("-").reverse().join("."):"";}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");}
+function buildEmp(){
+  const by={};
+  BASE_EMP.forEach((e,i)=>{by[i]={id:i,n:e.n,d:e.d};});
+  for(const [key,o] of Object.entries(empOv||{})){const id=+key.slice(1);by[id]={...by[id],...o,id};}
+  EMP=Object.values(by).filter(e=>e.n).sort((a,b)=>a.id-b.id);
+}
+function emp(id){return EMP.find(e=>e.id===id);}
+// start = prima zi lucrată; end = prima zi în care NU mai lucrează
+function worksOn(e,day){return (!e.start||day>=e.start)&&(!e.end||day<e.end);}
+function worksIn(e,from,to){return !e.del&&(!e.start||e.start<=to)&&(!e.end||e.end>from);}
+function hasLeft(e){return !!e.end&&e.end<=today();}
+
+// S = values, L = locked (calculate); cur = datele salvate pentru anul Y
 const S={}, L={};
+let cur={s:{},l:{}};
+function lsKey(){return "cal2027_concedii"+Y;} // separat de pagina veche
 
-// ===== AUTO-SAVE to Firebase + localStorage fallback =====
-let fbReady=false;
+function rebuild(){
+  for(const o of [S,L]) for(const key in o) delete o[key];
+  const put=(m,r,d,v)=>{S[k(m,r,d)]=v;L[k(m,r,d)]=true;};
+  if(Y===2026) for(const [m,md] of Object.entries(EXCEL_DATA))
+    for(const [r,entries] of Object.entries(md)) for(const [val,day] of entries) put(m,r,day,val);
+  for(const e of EMP){
+    if(Y===2026&&e.id<BASE_EMP.length) continue; // au deja sărbătorile în EXCEL_DATA
+    for(const [m,days] of Object.entries(HOL[Y]||{})) for(const d of days)
+      if(worksOn(e,iso(Y,+m,d))) put(m,e.id,d,"ZL");
+  }
+  for(const [key,val] of Object.entries(cur.s||{})) S[key]=val;
+  for(const [key,val] of Object.entries(cur.l||{})) L[key]=!!val;
+}
+function refresh(){curM===12?renderReport():renderM(curM);}
 
+// ===== SALVARE: Firebase + localStorage =====
+let hideT=null;
+function showSaved(msg,err){
+  const el=document.getElementById('si');
+  clearTimeout(hideT);
+  el.textContent=msg;el.classList.toggle('err',!!err);el.style.opacity='1';
+  if(!err) hideT=setTimeout(()=>{el.style.opacity='0';},2500);
+}
+function lsSet(key,v){try{localStorage.setItem(key,JSON.stringify(v));}catch(e){console.warn(e);}}
+function lsGet(key){try{return JSON.parse(localStorage.getItem(key));}catch(e){return null;}}
 let pwBusy=false;
 function pwError(e){
   const c=(e&&e.code)||"";
@@ -182,149 +277,50 @@ function pwError(e){
   return "Nu pot verifica parola ("+(c||e)+")";
 }
 function denied(e){return /permission.denied/i.test((e.code||"")+(e.message||""));}
-// Trimite doar celula modificată. O celulă ștearsă rămâne salvată ca "",
-// ca să nu reapară valoarea inițială.
-function setCell(key,val,lock){
-  S[key]=val;L[key]=lock;
-  try{localStorage.setItem(LS_KEY,JSON.stringify({s:{...S},l:{...L},ts:Date.now()}));}catch(e){console.warn(e);}
-  if(!fbReady){showSaved('Salvat local');return Promise.resolve();}
-  return window._fbUpdate('concedii2026',{['s/'+key]:val,['l/'+key]:lock,ts:Date.now()})
-    .then(()=>showSaved('&#9729;&#65039; Salvat in cloud'))
-    .catch(e=>{
-      showSaved(denied(e)?'&#9888; Nesalvat: celula era deja completata':'Salvat local (cloud indisponibil)');
-      console.warn('Firebase save failed:',e);
-    });
-}
-
-function showSaved(msg){
-  const el=document.getElementById('si');
-  el.innerHTML=msg||'Salvat';
-  el.style.opacity='1';
-  setTimeout(()=>{el.style.opacity='0';},2500);
-}
-
-function applyCloudData(saved){
-  if(!saved) return false;
-  for(let m=0;m<12;m++) for(let r=0;r<EMP.length;r++)
-    for(let d=1;d<=DIM[m];d++){S[k(m,r,d)]="";L[k(m,r,d)]=false;}
-  for(let m=0;m<12;m++){
-    const md=EXCEL_DATA[m]||{};
-    for(const [ri,entries] of Object.entries(md)){
-      const r=+ri;
-      for(const [val,day] of entries){S[k(m,r,day)]=val;L[k(m,r,day)]=true;}
-    }
-  }
-  if(saved.s) for(const [key,val] of Object.entries(saved.s)) S[key]=val;
-  if(saved.l) for(const [key,val] of Object.entries(saved.l)) L[key]=!!val;
-  return true;
-}
-
-function loadFromStorage(){
-  try{
-    const raw=localStorage.getItem(LS_KEY);
-    if(!raw) return false;
-    const saved=JSON.parse(raw);
-    applyCloudData(saved);
-    return true;
-  } catch(e){return false;}
-}
-
-function initFirebase(){
-  if(!window._fbListen){
-    setTimeout(initFirebase, 300);
-    return;
-  }
-  fbReady=true;
-  const el=document.getElementById('si');
-  el.innerHTML='&#9203; Se conecteaza la cloud...';
-  el.style.opacity='1';
-
-  window._fbListen('concedii2026',(data)=>{
-    if(data){
-      applyCloudData(data);
-      localStorage.setItem(LS_KEY, JSON.stringify(data));
-      curM===12?renderReport():renderM(curM);
-      el.innerHTML='&#9729;&#65039; Sincronizat cu cloud';
-      el.style.opacity='1';
-      setTimeout(()=>{el.style.opacity='0';},3000);
-    } else {
-      loadFromStorage();
-      curM===12?renderReport():renderM(curM);
-      el.innerHTML='&#9729;&#65039; Conectat (fara date cloud)';
-      el.style.opacity='1';
-      setTimeout(()=>{el.style.opacity='0';},3000);
-    }
+function cloudSave(path,data){
+  if(!window._fbUpdate){showSaved('⚠ Salvat doar pe acest calculator (fără cloud)',true);return Promise.resolve();}
+  return window._fbUpdate(path,data).then(()=>showSaved('☁️ Salvat în cloud')).catch(e=>{
+    showSaved(!denied(e)?'⚠ NU s-a salvat în cloud ('+(e.code||e.message)+')'
+      :path==="angajati"?'⚠ Nesalvat: doar managerul poate modifica angajații':'⚠ Nesalvat: celula era deja completată',true);
+    console.warn(e);
   });
 }
-
-function initState(){
-  // Init all cells empty+unlocked
-  for(let m=0;m<12;m++) for(let r=0;r<EMP.length;r++)
-    for(let d=1;d<=DIM[m];d++){S[k(m,r,d)]="";L[k(m,r,d)]=false;}
-
-  // Load Excel base data
-  for(let m=0;m<12;m++){
-    const md=EXCEL_DATA[m]||{};
-    for(const [ri,entries] of Object.entries(md)){
-      const r=+ri;
-      for(const [val,day] of entries){
-        S[k(m,r,day)]=val;
-        L[k(m,r,day)]=true;
-      }
-    }
-  }
-
-  // Incarca din localStorage ca fallback imediat (afisare rapida)
-  loadFromStorage();
-  // Conecteaza Firebase - va sincroniza datele cloud in timp real
-  initFirebase();
+// Trimite doar celula modificată, ca să nu suprascrie ce editează alții în același timp.
+// O celulă ștearsă rămâne salvată ca "" ca să nu reapară valoarea inițială.
+function setCell(key,val,lock){
+  if(ro()) return Promise.resolve();
+  cur.s[key]=val;cur.l[key]=lock;S[key]=val;L[key]=lock;
+  lsSet(lsKey(),cur);
+  return cloudSave("concedii"+Y,{["s/"+key]:val,["l/"+key]:lock,ts:Date.now()});
 }
+function setCur(data){cur={s:(data&&data.s)||{},l:(data&&data.l)||{}};}
 
-// ===== Export/Import JSON =====
-function exportJSON(){
-  const save={};
-  for(const [key,val] of Object.entries(S)) if(val) save[key]=val;
-  const lsave={};
-  for(const [key,val] of Object.entries(L)) if(val) lsave[key]=true;
-  const blob=new Blob([JSON.stringify({s:save,l:lsave,ts:Date.now()},null,2)],{type:'application/json'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='concedii2026_backup_'+new Date().toISOString().slice(0,10)+'.json';
-  a.click();
+let unsubYear=null;
+function cloudErr(e){showSaved('⚠ Nu pot citi din cloud ('+(e.code||e.message)+')',true);}
+function listenYear(){
+  if(unsubYear) unsubYear();
+  unsubYear=window._fbListen("concedii"+Y,data=>{
+    setCur(data);lsSet(lsKey(),cur); // cloud-ul este sursa datelor
+    rebuild();refresh();
+    showSaved('☁️ Sincronizat cu cloud');
+  },cloudErr);
 }
-
-function importJSON(inp){
-  const file=inp.files[0];
-  if(!file) return;
-  const reader=new FileReader();
-  reader.onload=e=>{
-    try{
-      const saved=JSON.parse(e.target.result);
-      // Reset state
-      for(let m=0;m<12;m++) for(let r=0;r<EMP.length;r++)
-        for(let d=1;d<=DIM[m];d++){S[k(m,r,d)]="";L[k(m,r,d)]=false;}
-      // Load Excel base
-      for(let m=0;m<12;m++){
-        const md=EXCEL_DATA[m]||{};
-        for(const [ri,entries] of Object.entries(md)){
-          const r=+ri;
-          for(const [val,day] of entries){S[k(m,r,day)]=val;L[k(m,r,day)]=true;}
-        }
-      }
-      // Apply imported
-      if(saved.s) for(const [key,val] of Object.entries(saved.s)) S[key]=val;
-      if(saved.l) for(const [key] of Object.entries(saved.l)) L[key]=true;
-      // Also save to localStorage
-      localStorage.setItem(LS_KEY,JSON.stringify(saved));
-      renderM(curM);
-      const el=document.getElementById('si');
-      el.textContent='✓ Date importate cu succes';
-      el.style.opacity='1';
-      setTimeout(()=>{el.style.opacity='0';},3000);
-    } catch(err){alert('Fișier JSON invalid: '+err.message);}
-  };
-  reader.readAsText(file);
-  inp.value='';
+function initFirebase(){
+  if(!window._fbListen){setTimeout(initFirebase,300);return;}
+  showSaved('⏳ Se conectează la cloud...');
+  window._fbListen("angajati",data=>{
+    empOv=data||{};
+    lsSet("cal2027_angajati",empOv);
+    buildEmp();rebuild();refresh();
+    if(document.getElementById("emodal").classList.contains("open")) renderEmpList();
+  },cloudErr);
+  listenYear();
+}
+function setYear(y){
+  Y=y;setDim();
+  document.getElementById("ty").textContent=Y+(ro()?" (doar vizualizare)":"");
+  setCur(lsGet(lsKey()));rebuild();refresh();
+  if(window._fbListen) listenYear();
 }
 
 function nrm(raw){
@@ -334,7 +330,8 @@ function nrm(raw){
 }
 function calcRow(m,r){
   let co=0,cm=0,an=0,nn=0,hf=0,zl=0;
-  for(let d=1;d<=DIM[m];d++){const v=S[k(m,r,d)]||"";
+  const e=emp(r);
+  for(let d=1;d<=DIM[m];d++){if(!worksOn(e,iso(Y,m,d)))continue;const v=S[k(m,r,d)]||"";
     if(v==="CO")co++;else if(v==="CM")cm++;else if(v==="AN")an++;
     else if(v==="0")nn++;else if(v==="0.5")hf+=0.5;else if(v==="ZL")zl++;}
   return{co,cm,an,nn,hf,zl,total:+(co+cm+an+nn+hf).toFixed(1)};
@@ -345,16 +342,20 @@ function calcAnn(r){
   return{co,cm,an,nn,hf:+hf.toFixed(1),zl,total:+(co+cm+an+nn+hf).toFixed(1)};
 }
 
-let curM=0,pend=null,fN="",fD="";
-function vis(){return EMP.map((e,i)=>{return{e,i}}).filter(x=>(!fN||x.e.n.toLowerCase().includes(fN.toLowerCase()))&&(!fD||x.e.d===fD));}
-function applyF(){fN=document.getElementById("fName").value;fD=document.getElementById("fDept").value;curM===12?renderReport():renderM(curM);}
+let curM=0,pend=null,fN="",fD="",showLeft=false;
+function inMonth(m){ // lista lunară: fără cei plecați (dacă nu e bifat „Arată și angajații plecați”)
+  return EMP.filter(e=>worksIn(e,iso(Y,m,1),iso(Y,m,DIM[m]))&&(showLeft||!hasLeft(e)));
+}
+function inYear(){return EMP.filter(e=>worksIn(e,iso(Y,0,1),iso(Y,11,31)));} // totalizator: și cei plecați
+function flt(list){return list.filter(e=>(!fN||e.n.toLowerCase().includes(fN.toLowerCase()))&&(!fD||e.d===fD)).map(e=>({e,i:e.id}));}
+function applyF(){fN=document.getElementById("fName").value;fD=document.getElementById("fDept").value;showLeft=document.getElementById("fLeft").checked;curM===12?renderReport():renderM(curM);}
 function clearF(){document.getElementById("fName").value="";document.getElementById("fDept").value="";fN="";fD="";curM===12?renderReport():renderM(curM);}
 function setColor(td,val){VALID.forEach(t=>td.classList.remove(BGC[t]));if(val&&BGC[val])td.classList.add(BGC[val]);}
 function pw(px){return `style="width:${px}px;min-width:${px}px;max-width:${px}px"`;}
 
 function renderM(m){
   curM=m;document.getElementById("rpt").innerHTML="";
-  const dim=DIM[m],wknd=getWE(m),DN=["D","L","M","Mi","J","V","S"],rows=vis();
+  const dim=DIM[m],wknd=getWE(m),DN=["D","L","M","Mi","J","V","S"],rows=flt(inMonth(m));
   const totalW=WN+WD+dim*WC+7*WT;
   const tbl=document.getElementById("tbl");
   tbl.style.width=totalW+"px";
@@ -367,19 +368,23 @@ function renderM(m){
   let th=`<thead><tr><th class="cn" ${pw(WN)}>Nume angajat</th><th class="cd" ${pw(WD)}>Dept</th>`;
   for(let d=1;d<=dim;d++){
     const iW=wknd.includes(d);
-    th+=`<th class="ch" ${pw(WC)} style="width:${WC}px;${iW?'color:#999':''}">${d}<br>${DN[new Date(2026,m,d).getDay()]}</th>`;
+    th+=`<th class="ch" ${pw(WC)} style="width:${WC}px;${iW?'color:#999':''}">${d}<br>${DN[new Date(Y,m,d).getDay()]}</th>`;
   }
   th+=`<th class="ct" ${pw(WT)}>CO</th><th class="ct" ${pw(WT)}>CM</th><th class="ct" ${pw(WT)}>AN</th><th class="ct" ${pw(WT)}>0</th><th class="ct" ${pw(WT)}>0.5</th><th class="ct" ${pw(WT)}>ZL</th><th class="ct" ${pw(WT)} style="color:#0d47a1">TOT</th></tr></thead>`;
 
   let tb="<tbody>";
   rows.forEach(({e,i:r})=>{
     const t=calcRow(m,r);
-    tb+=`<tr><td class="cn" ${pw(WN)} title="${e.n}">${e.n}</td><td class="cd" ${pw(WD)}>${e.d}</td>`;
+    tb+=`<tr><td class="cn" ${pw(WN)} title="${esc(e.n)}">${esc(e.n)}</td><td class="cd" ${pw(WD)}>${esc(e.d)}</td>`;
     for(let d=1;d<=dim;d++){
       const ky=k(m,r,d),v=S[ky]||"",iW=wknd.includes(d),lk=L[ky];
       const bg=v?(' '+(BGC[v]||'')):'';
-      if(iW&&!v){
+      if(!worksOn(e,iso(Y,m,d))){
+        tb+=`<td class="ch cout" ${pw(WC)}></td>`;
+      } else if(iW&&!v){
         tb+=`<td class="ch cwe" ${pw(WC)}></td>`;
+      } else if(ro()){
+        tb+=`<td class="ch${iW?' cwe':''}${bg}" ${pw(WC)}><span class="lk" onclick="roMsg()">${v}</span></td>`;
       } else if(lk){
         tb+=`<td class="ch${bg}" ${pw(WC)}><span class="lk" onclick="clickLk(${m},${r},${d})">${v}</span></td>`;
       } else {
@@ -408,10 +413,10 @@ function onIn(inp){
 function commit(inp){
   const m=+inp.dataset.m,r=+inp.dataset.r,d=+inp.dataset.d,ky=k(m,r,d);
   const n=nrm(inp.value);
-  if(inp._done) return;
-  if(n&&n!==""){
+  if(inp._done) return; // re-randarea scoate câmpul din pagină și declanșează încă un blur
+  if(n){
     inp._done=true;
-    setCell(ky,n,true); // ← AUTOSAVE imediat după editare
+    setCell(ky,n,true); // ← se salvează imediat după editare
     renderM(m);
   } else {
     inp.value=S[ky]||"";
@@ -424,10 +429,11 @@ function onKD(e,inp){
 }
 function onBl(inp){commit(inp);}
 
+function roMsg(){if(confirm("Anul 2026 se modifică doar în Calendar 2026. Îl deschid?")) location.href="2026.html";}
 function clickLk(m,r,d){
   pend={m,r,d};
   document.getElementById("mtitle").textContent="Deblocare celulă";
-  document.getElementById("mdesc").textContent=EMP[r].n+" — ziua "+d+" "+MONTHS[m];
+  document.getElementById("mdesc").textContent=emp(r).n+" — ziua "+d+" "+MONTHS[m];
   document.getElementById("pw").value="";document.getElementById("mf").textContent="";
   document.getElementById("modal").classList.add("open");
   setTimeout(()=>document.getElementById("pw").focus(),80);
@@ -441,29 +447,95 @@ function openUnlockGlobal(){
   setTimeout(()=>document.getElementById("pw").focus(),80);
 }
 function closeM(){document.getElementById("modal").classList.remove("open");pend=null;}
+let lastOp=Promise.resolve(); // ultima modificare de manager, urmată de delogare
+function limit(p,ms){return Promise.race([p,new Promise((_,no)=>setTimeout(()=>no({code:"network-timeout"}),ms))]);}
 async function confirmPw(){
-  if(pwBusy) return;
-  const inp=document.getElementById("pw"),mf=document.getElementById("mf"),p=pend;
+  if(pwBusy) return; // pe ecran scrie deja „Se verifică...”
+  const g=x=>document.getElementById(x),inp=g("pw"),mf=g("mf"),p=pend;
   pwBusy=true;mf.textContent="Se verifică...";
-  try{ await window._mgrLogin(inp.value); }
-  catch(e){mf.textContent=pwError(e);inp.value="";inp.focus();pwBusy=false;return;}
-  closeM();
   try{
-    if(p){const{m,r,d}=p;const w=setCell(k(m,r,d),"",false);renderM(m);await w;}
-  } finally { await window._mgrLogout(); pwBusy=false; }
+    await lastOp;
+    if(!window._mgrLogin) throw {code:"network"};
+    const login=window._mgrLogin(inp.value);
+    try{await limit(login,15000);}catch(e){login.then(()=>window._mgrLogout()).catch(()=>{});throw e;}
+  }catch(e){mf.textContent=pwError(e);inp.value="";inp.focus();return;}
+  finally{pwBusy=false;}
+  const out=()=>window._mgrLogout().catch(()=>{});
+  if(!g("modal").classList.contains("open")||pend!==p){mf.textContent="";lastOp=out();return;} // anulat între timp
+  if(!p){ // butonul „Deblocare”
+    g("mtitle").textContent="✓ Parolă corectă";
+    g("mdesc").textContent="Ca să modifici sau să ștergi o zi, dă click direct pe celula completată și introdu parola.";
+    inp.value="";mf.textContent="";lastOp=out();return;
+  }
+  closeM();
+  if(p.emp){mgr=true;openEmp();return;} // rămâne manager până închide ecranul
+  const{m,r,d}=p,save=setCell(k(m,r,d),"",false);renderM(m);
+  lastOp=limit(save,10000).catch(()=>showSaved("⚠ Fără răspuns de la cloud",true)).then(out);
+}
+
+// ===== ECRAN ANGAJAȚI =====
+let mgr=false,editId=null,empSave=Promise.resolve();
+function openEmp(){
+  if(!mgr){openUnlockGlobal();pend={emp:true};return;}
+  editEmp(null);renderEmpList();
+  document.getElementById("emodal").classList.add("open");
+}
+function closeEmp(){document.getElementById("emodal").classList.remove("open");mgr=false;lastOp=limit(empSave,10000).catch(()=>{}).then(()=>window._mgrLogout()).catch(()=>{});}
+function renderEmpList(){
+  const row=e=>{
+    const st=e.del?"Șters":hasLeft(e)?"Plecat":e.end?"Pleacă":e.start>today()?"Începe":"Activ";
+    const act=e.del?`<button onclick="delEmp(${e.id},false)">Restaurează</button>`
+      :`<button onclick="editEmp(${e.id})">Editează</button> <button onclick="editEmp(${e.id},true)">Plecare</button> <button class="btn-unlock" onclick="delEmp(${e.id},true)">Șterge</button>`;
+    return `<tr class="${e.del||hasLeft(e)?'gone':''}"><td class="ln">${esc(e.n)}</td><td>${esc(e.d)}</td><td>${fmtD(e.start)}</td><td>${fmtD(e.end)}</td><td>${st}</td><td>${act}</td></tr>`;
+  };
+  const rank=e=>e.del?2:hasLeft(e)?1:0;
+  document.getElementById("elist").innerHTML=`<table class="rt"><thead><tr><th class="ln">Nume</th><th>Dept</th><th>Angajat din</th><th>Nu mai lucrează din</th><th>Stare</th><th></th></tr></thead><tbody>`
+    +[...EMP].sort((a,b)=>rank(a)-rank(b)||a.id-b.id).map(row).join("")+`</tbody></table>`;
+}
+function editEmp(id,leave){
+  editId=id;
+  const e=id===null?null:emp(id),g=x=>document.getElementById(x);
+  g("eft").textContent=!e?"Adaugă angajat nou":(leave?"Plecare: ":"Editează: ")+e.n;
+  g("en").value=e?e.n:"";g("ed").value=e?e.d:"TURBO";
+  g("es").value=e?(e.start||""):(Y+"-01-01">today()?Y+"-01-01":today());
+  g("ee").value=e?(e.end||""):"";
+  g("esave").textContent=e?"Salvează":"Adaugă";g("ef").textContent="";
+  if(leave) g("ee").focus(); else if(e) g("en").focus();
+}
+function saveEmp(){
+  const v=x=>document.getElementById(x).value,err=m=>{document.getElementById("ef").textContent=m;};
+  const n=v("en").trim().replace(/\s+/g," ").toUpperCase(),start=v("es"),end=v("ee");
+  if(!n) return err("Scrie numele angajatului.");
+  if(editId===null&&!start) return err("Alege data angajării.");
+  if(start&&end&&end<=start) return err("Data plecării trebuie să fie după data angajării.");
+  if(EMP.some(e=>e.id!==editId&&!e.del&&!hasLeft(e)&&e.n===n)) return err("Există deja un angajat activ cu acest nume.");
+  putEmp(editId===null?Date.now():editId,{n,d:v("ed"),start,end,del:false});
+  editEmp(null);
+}
+function delEmp(id,del){
+  const e=emp(id);
+  if(del&&!confirm("Ștergi complet angajatul "+e.n+"?\n\nNu va mai apărea nicăieri, nici în raportul anual. Dacă a plecat din firmă, folosește „Plecare” ca să rămână în totalizator."))return;
+  putEmp(id,{n:e.n,d:e.d,start:e.start||"",end:e.end||"",del});
+  if(editId===id) editEmp(null);
+}
+function putEmp(id,o){
+  empOv={...empOv,["a"+id]:o};
+  lsSet("cal2027_angajati",empOv);
+  buildEmp();rebuild();refresh();renderEmpList();
+  empSave=cloudSave("angajati",{["a"+id]:o});
 }
 
 function renderReport(){
   curM=12;
-  const rows=vis();
+  const rows=flt(inYear());
   const tbl=document.getElementById("tbl");tbl.innerHTML="";tbl.style.width="";
-  let h=`<div class="rpt-sec"><div class="rpt-title">📊 Raport anual 2026 (${rows.length} angajați)</div><div style="overflow-x:auto"><table class="rt"><thead><tr><th class="ln">Nume angajat</th><th>Dept</th>`;
+  let h=`<div class="rpt-sec"><div class="rpt-title">📊 Raport anual ${Y} (${rows.length} angajați)</div><div style="overflow-x:auto"><table class="rt"><thead><tr><th class="ln">Nume angajat</th><th>Dept</th>`;
   MONTHS.forEach(mn=>h+=`<th style="font-size:7px">${mn.substring(0,3)}</th>`);
   h+=`<th>CO</th><th>CM</th><th>AN</th><th>0</th><th>0.5</th><th>ZL</th><th style="color:#0d47a1">TOT</th></tr></thead><tbody>`;
   let tco=0,tcm=0,tan=0,tnn=0,thf=0,tzl=0,ttot=0,mT=Array(12).fill(0);
   rows.forEach(x=>{
     const a=calcAnn(x.i);tco+=a.co;tcm+=a.cm;tan+=a.an;tnn+=a.nn;thf+=a.hf;tzl+=a.zl;ttot+=a.total;
-    h+=`<tr><td class="ln">${x.e.n}</td><td style="text-align:center">${x.e.d}</td>`;
+    h+=`<tr><td class="ln">${esc(x.e.n)}${x.e.end?` <span class="left-tag">(${hasLeft(x.e)?"plecat":"pleacă"} din ${fmtD(x.e.end)})</span>`:""}</td><td style="text-align:center">${esc(x.e.d)}</td>`;
     for(let m=0;m<12;m++){const t=calcRow(m,x.i);mT[m]+=t.total;h+=`<td class="${t.total?'':'z'}">${t.total||""}</td>`;}
     h+=`<td>${a.co||""}</td><td>${a.cm||""}</td><td>${a.an||""}</td><td>${a.nn||""}</td><td>${a.hf||""}</td><td>${a.zl||""}</td><td style="color:#0d47a1;font-weight:700">${a.total||""}</td></tr>`;
   });
@@ -487,20 +559,30 @@ function exportXL(){
   MONTHS.forEach((mn,m)=>{
     const dim=DIM[m];
     const rows2=[["Dept","Nume",...Array.from({length:dim},(_,i)=>i+1),"CO","CM","AN","0","0.5","ZL","TOT"]];
-    EMP.forEach((e,r)=>{const row=[e.d,e.n];for(let d=1;d<=dim;d++) row.push(S[k(m,r,d)]||"");const t=calcRow(m,r);row.push(t.co,t.cm,t.an,t.nn,t.hf,t.zl,t.total);rows2.push(row);});
+    inMonth(m).forEach(e=>{const r=e.id,row=[e.d,e.n];for(let d=1;d<=dim;d++) row.push(worksOn(e,iso(Y,m,d))&&S[k(m,r,d)]||"");const t=calcRow(m,r);row.push(t.co,t.cm,t.an,t.nn,t.hf,t.zl,t.total);rows2.push(row);});
     const ws=XLSX.utils.aoa_to_sheet(rows2);ws["!cols"]=[{wch:8},{wch:32},...Array(dim).fill({wch:4}),...Array(7).fill({wch:5})];
     XLSX.utils.book_append_sheet(wb,ws,mn);
   });
-  XLSX.writeFile(wb,"Calendar_Concedii_2026.xlsx");
+  const tot=[["Dept","Nume","Nu mai lucrează din",...MONTHS.map(x=>x.substring(0,3)),"CO","CM","AN","0","0.5","ZL","TOT"]];
+  inYear().forEach(e=>{const a=calcAnn(e.id);tot.push([e.d,e.n,fmtD(e.end),...MONTHS.map((_,m)=>calcRow(m,e.id).total),a.co,a.cm,a.an,a.nn,a.hf,a.zl,a.total]);});
+  const wt=XLSX.utils.aoa_to_sheet(tot);wt["!cols"]=[{wch:8},{wch:32},{wch:18},...Array(19).fill({wch:5})];
+  XLSX.utils.book_append_sheet(wb,wt,"Raport Anual");
+  XLSX.writeFile(wb,"Calendar_Concedii_"+Y+".xlsx");
 }
 
+const ysEl=document.getElementById("ys");
+YEARS.forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=y;ysEl.appendChild(o);});
+ysEl.value=Y;
+ysEl.addEventListener("change",e=>setYear(+e.target.value));
 const msEl=document.getElementById("ms");
 MONTHS.forEach((n,i)=>{const o=document.createElement("option");o.value=i;o.textContent=n;if(i===0)o.selected=true;msEl.appendChild(o);});
 const oR=document.createElement("option");oR.value=12;oR.textContent="📊 Raport Anual";msEl.appendChild(oR);
 msEl.addEventListener("change",e=>{const v=+e.target.value;v===12?renderReport():renderM(v);});
 document.getElementById("pw").addEventListener("keydown",e=>{if(e.key==="Enter")confirmPw();});
 
-initState();
-renderM(0);
+empOv=lsGet("cal2027_angajati")||{};
+buildEmp();
+setYear(Y);
+initFirebase();
 </script>
 </body></html>
