@@ -161,6 +161,7 @@ td.cout{background:repeating-linear-gradient(45deg,#eee,#eee 3px,#ccc 3px,#ccc 5
 <!-- Firebase SDK -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { initializeAuth, inMemoryPersistence, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
 const firebaseConfig = {
@@ -179,9 +180,18 @@ const db = getDatabase(app);
 // Expune funcțiile Firebase către scriptul global
 window._fbUpdate = (path, data) => update(ref(db, path), data);
 window._fbListen = (path, cb, err) => onValue(ref(db, path), snap => cb(snap.val()), err);
+
+// Managerul: parola este verificată de Firebase, nu mai este scrisă în pagină.
+// Regulile bazei de date recunosc acest cont ca manager.
+const MANAGER_EMAIL = "manager@concedii-att-reman.firebaseapp.com";
+const auth = initializeAuth(app, { persistence: inMemoryPersistence });
+window._mgrLogin = async (pw) => {
+  await signInWithEmailAndPassword(auth, MANAGER_EMAIL, pw);
+  await new Promise(r => setTimeout(r, 100)); // baza de date preia autentificarea
+};
+window._mgrLogout = () => signOut(auth);
 </script>
 <script>
-const PASS="manager2026";
 const YEARS=[2026,2027];
 // Sărbători legale care cad în timpul săptămânii (luna 0 = ianuarie)
 const HOL={
@@ -256,19 +266,30 @@ function showSaved(msg,err){
 }
 function lsSet(key,v){try{localStorage.setItem(key,JSON.stringify(v));}catch(e){console.warn(e);}}
 function lsGet(key){try{return JSON.parse(localStorage.getItem(key));}catch(e){return null;}}
+let pwBusy=false;
+function pwError(e){
+  const c=(e&&e.code)||"";
+  if(/invalid-credential|wrong-password|user-not-found|missing-password|invalid-login/.test(c)) return "Parolă incorectă.";
+  if(c.includes("too-many-requests")) return "Prea multe încercări. Așteaptă câteva minute.";
+  if(c.includes("network")) return "Fără conexiune la internet.";
+  return "Nu pot verifica parola ("+(c||e)+")";
+}
+function denied(e){return /permission.denied/i.test((e.code||"")+(e.message||""));}
 function cloudSave(path,data){
-  if(!window._fbUpdate){showSaved('⚠ Salvat doar pe acest calculator (fără cloud)',true);return;}
-  window._fbUpdate(path,data).then(()=>showSaved('☁️ Salvat în cloud')).catch(e=>{
-    showSaved('⚠ NU s-a salvat în cloud ('+(e.code||e.message)+')',true);console.warn(e);
+  if(!window._fbUpdate){showSaved('⚠ Salvat doar pe acest calculator (fără cloud)',true);return Promise.resolve();}
+  return window._fbUpdate(path,data).then(()=>showSaved('☁️ Salvat în cloud')).catch(e=>{
+    showSaved(!denied(e)?'⚠ NU s-a salvat în cloud ('+(e.code||e.message)+')'
+      :path==="angajati"?'⚠ Nesalvat: doar managerul poate modifica angajații':'⚠ Nesalvat: celula era deja completată',true);
+    console.warn(e);
   });
 }
 // Trimite doar celula modificată, ca să nu suprascrie ce editează alții în același timp.
 // O celulă ștearsă rămâne salvată ca "" ca să nu reapară valoarea inițială.
 function setCell(key,val,lock){
-  if(ro()) return;
+  if(ro()) return Promise.resolve();
   cur.s[key]=val;cur.l[key]=lock;S[key]=val;L[key]=lock;
   lsSet(lsKey(),cur);
-  cloudSave("concedii"+Y,{["s/"+key]:val,["l/"+key]:lock,ts:Date.now()});
+  return cloudSave("concedii"+Y,{["s/"+key]:val,["l/"+key]:lock,ts:Date.now()});
 }
 function setCur(data){cur={s:(data&&data.s)||{},l:(data&&data.l)||{}};}
 
@@ -277,7 +298,7 @@ function cloudErr(e){showSaved('⚠ Nu pot citi din cloud ('+(e.code||e.message)
 function listenYear(){
   if(unsubYear) unsubYear();
   unsubYear=window._fbListen("concedii"+Y,data=>{
-    if(data){setCur(data);lsSet(lsKey(),cur);} else setCur(lsGet(lsKey()));
+    setCur(data);lsSet(lsKey(),cur); // cloud-ul este sursa datelor
     rebuild();refresh();
     showSaved('☁️ Sincronizat cu cloud');
   },cloudErr);
@@ -286,8 +307,8 @@ function initFirebase(){
   if(!window._fbListen){setTimeout(initFirebase,300);return;}
   showSaved('⏳ Se conectează la cloud...');
   window._fbListen("angajati",data=>{
-    empOv=data||lsGet("cal2027_angajati")||{};
-    if(data) lsSet("cal2027_angajati",data);
+    empOv=data||{};
+    lsSet("cal2027_angajati",empOv);
     buildEmp();rebuild();refresh();
     if(document.getElementById("emodal").classList.contains("open")) renderEmpList();
   },cloudErr);
@@ -423,27 +444,27 @@ function openUnlockGlobal(){
   setTimeout(()=>document.getElementById("pw").focus(),80);
 }
 function closeM(){document.getElementById("modal").classList.remove("open");pend=null;}
-function confirmPw(){
-  if(document.getElementById("pw").value!==PASS){
-    document.getElementById("mf").textContent="Parolă incorectă.";
-    document.getElementById("pw").value="";document.getElementById("pw").focus();return;
-  }
-  if(pend&&pend.emp){closeM();mgr=true;openEmp();return;}
-  if(pend){
-    const{m,r,d}=pend;
-    setCell(k(m,r,d),"",false); // ← se salvează după deblocare+ștergere
-    pend=null;document.getElementById("modal").classList.remove("open");renderM(m);
-  } else document.getElementById("modal").classList.remove("open");
+async function confirmPw(){
+  if(pwBusy) return;
+  const inp=document.getElementById("pw"),mf=document.getElementById("mf"),p=pend;
+  pwBusy=true;mf.textContent="Se verifică...";
+  try{ await window._mgrLogin(inp.value); }
+  catch(e){mf.textContent=pwError(e);inp.value="";inp.focus();pwBusy=false;return;}
+  closeM();
+  if(p&&p.emp){mgr=true;pwBusy=false;openEmp();return;} // rămâne manager până închide ecranul
+  try{
+    if(p){const{m,r,d}=p;const w=setCell(k(m,r,d),"",false);renderM(m);await w;}
+  } finally { await window._mgrLogout(); pwBusy=false; }
 }
 
 // ===== ECRAN ANGAJAȚI =====
-let mgr=false,editId=null;
+let mgr=false,editId=null,empSave=Promise.resolve();
 function openEmp(){
   if(!mgr){openUnlockGlobal();pend={emp:true};return;}
   editEmp(null);renderEmpList();
   document.getElementById("emodal").classList.add("open");
 }
-function closeEmp(){document.getElementById("emodal").classList.remove("open");}
+function closeEmp(){document.getElementById("emodal").classList.remove("open");mgr=false;empSave.finally(()=>window._mgrLogout());}
 function renderEmpList(){
   const row=e=>{
     const st=e.del?"Șters":hasLeft(e)?"Plecat":e.end?"Pleacă":e.start>today()?"Începe":"Activ";
@@ -485,7 +506,7 @@ function putEmp(id,o){
   empOv={...empOv,["a"+id]:o};
   lsSet("cal2027_angajati",empOv);
   buildEmp();rebuild();refresh();renderEmpList();
-  cloudSave("angajati",{["a"+id]:o});
+  empSave=cloudSave("angajati",{["a"+id]:o});
 }
 
 function renderReport(){
