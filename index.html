@@ -27,12 +27,12 @@ button:hover{background:#eee}
 table{border-collapse:collapse;table-layout:fixed}
 thead th{position:sticky;top:0;z-index:4;background:#ccc;border:1px solid #777;font-weight:700;color:#111;overflow:hidden;padding:0;white-space:nowrap}
 th.cn{position:sticky;left:0;z-index:5;background:#ccc;width:200px;text-align:left;padding-left:4px;font-size:8px}
-th.cd{position:sticky;left:200px;z-index:5;background:#ccc;width:52px;text-align:left;padding-left:2px;font-size:8px}
+th.cd{position:sticky;left:200px;z-index:5;background:#ccc;width:78px;text-align:left;padding-left:2px;font-size:8px}
 th.ch{width:22px;text-align:center;font-size:7px;line-height:1.15;padding:1px 0}
 th.ct{width:22px;text-align:center;font-size:7px;padding:0}
 tbody td,tfoot td{border:1px solid #bbb;padding:0;height:16px;overflow:hidden;vertical-align:middle}
 td.cn{position:sticky;left:0;z-index:2;background:#fff;width:200px;font-size:8px;font-weight:700;padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid #bbb}
-td.cd{position:sticky;left:200px;z-index:2;background:#fff;width:52px;font-size:8px;padding-left:2px;border:1px solid #bbb}
+td.cd{position:sticky;left:200px;z-index:2;background:#fff;width:78px;font-size:8px;padding-left:2px;border:1px solid #bbb}
 td.ch{width:22px;text-align:center;border:1px solid #bbb;height:16px;overflow:hidden}
 td.cwe{background:#ddd!important}
 td.ct{width:22px;font-weight:700;font-size:8px;text-align:center;border:1px solid #bbb;padding:0;color:#111}
@@ -73,7 +73,7 @@ td.cout{background:repeating-linear-gradient(45deg,#eee,#eee 3px,#ccc 3px,#ccc 5
 .btn-emp,.btn-an{background:#e3f2fd;color:#0d47a1;border-color:#1565C0}
 a.btn-an{font-size:10px;padding:2px 6px;border-radius:2px;border:1px solid #1565C0;height:20px;line-height:14px;text-decoration:none;white-space:nowrap}
 .save-ind.err{color:#c00;font-weight:700}
-.md.emd{width:760px;max-width:96vw;max-height:90vh;display:flex;flex-direction:column}
+.md.emd{width:880px;max-width:96vw;max-height:90vh;display:flex;flex-direction:column}
 .eform{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;background:#f5f5f5;border:1px solid #ccc;border-radius:4px;padding:8px;margin-bottom:.4rem}
 .eform label{display:flex;flex-direction:column;gap:2px;font-size:9px;color:#444}
 .eform input,.eform select{height:24px;font-size:11px}
@@ -85,6 +85,18 @@ a.btn-an{font-size:10px;padding:2px 6px;border-radius:2px;border:1px solid #1565
 .elist .rt{table-layout:auto}
 .elist .rt td{white-space:nowrap}
 .elist .rt td.ln{white-space:normal}
+.rt th.ln{width:200px}
+#cobox{display:none;border:1px solid #1565C0;border-radius:4px;padding:8px;margin-bottom:.4rem;font-size:11px;min-height:0}
+#cobox.open{display:flex;flex-direction:column;flex:1}
+#cobox.open + .elist{display:none}
+#coprev{overflow:auto;flex:1;min-height:0}
+.cob{padding-top:6px}
+#cotxt{width:100%;height:110px;font:12px monospace;padding:6px;margin:6px 0;border:1px solid #999;border-radius:3px}
+#coprev .rt{table-layout:auto;margin:6px 0}#coprev .bad td{background:#fde8e8!important;color:#900}#coprev .warn td{background:#fff8e1!important}#coprev p{margin:6px 0;line-height:1.4}
+.coi{width:52px!important;height:22px!important;text-align:center;font-size:11px!important}
+.cobar{display:flex;gap:6px;align-items:center;font-size:11px;margin-bottom:.4rem}
+.neg{color:#c00!important;font-weight:700}
+.amd h3{color:#c00;font-size:16px;line-height:1.35}.amd p{font-size:13px}.amd button{height:30px;font-size:13px;padding:2px 18px}
 .elist tr.gone td{color:#888}
 #gate{display:none}
 body.locked{background:#f5f5f5}
@@ -136,6 +148,7 @@ body.locked #gate{display:flex;min-height:100vh;align-items:center;justify-conte
     <option value="TURBO">TURBO</option>
     <option value="DPF">DPF</option>
     <option value="CASETE">CASETE</option>
+    <option value="ZF-ServicePartner">ZF-ServicePartner</option>
   </select>
   <button onclick="clearF()">✕</button>
   <label><input type="checkbox" id="fLeft" onchange="applyF()"/> Arată și angajații plecați</label>
@@ -165,18 +178,32 @@ body.locked #gate{display:flex;min-height:100vh;align-items:center;justify-conte
   </div>
 </div>
 </div>
+<div class="mb" id="amodal">
+<div class="md amd" role="alertdialog" aria-labelledby="atitle">
+  <h3 id="atitle">Atenție, zilele CO se depășesc - contactați managerul!</h3>
+  <p id="adesc"></p>
+  <div class="mbb"><button class="bp" id="aok" onclick="document.getElementById('amodal').classList.remove('open')">OK</button></div>
+</div>
+</div>
 <div class="mb" id="emodal">
 <div class="md emd">
   <h3>👥 Angajați</h3>
   <div class="eform">
     <b id="eft"></b>
     <label>Nume și prenume<input type="text" id="en" maxlength="80"/></label>
-    <label>Departament<select id="ed"><option>TURBO</option><option>DPF</option><option>CASETE</option></select></label>
+    <label>Departament<select id="ed"><option>TURBO</option><option>DPF</option><option>CASETE</option><option>ZF-ServicePartner</option></select></label>
     <label>Angajat din data de<input type="date" id="es"/></label>
     <label>Nu mai lucrează din data de<input type="date" id="ee"/></label>
     <button class="bp" id="esave" onclick="saveEmp()">Salvează</button>
     <button onclick="editEmp(null)">Renunță</button>
     <div class="mf" id="ef" style="width:100%;margin:0"></div>
+  </div>
+  <div class="cobar" id="cobar"><span id="cobt"></span><input type="text" inputmode="decimal" class="coi" id="coall"/><button onclick="fillCo()">Aplică</button><button class="bp" onclick="openPaste()">📋 Lipește lista din Excel</button><span class="mf" id="coerr" style="margin:0"></span></div>
+  <div id="cobox">
+    <div>Copiază din Excel coloanele cu <b>numele</b> și <b>numărul de zile CO</b> și lipește-le aici. Nu se salvează nimic până nu apeși „Salvează”.</div>
+    <textarea id="cotxt" placeholder="POPESCU ION&#9;21" oninput="previewCo()"></textarea>
+    <div id="coprev"></div>
+    <div class="cob"><button class="bp" id="cosave" onclick="savePaste()" disabled>Salvează</button> <button onclick="closePaste()">Renunță</button></div>
   </div>
   <div class="elist" id="elist"></div>
   <div class="mbb"><button onclick="closeEmp()">Închide</button></div>
@@ -237,7 +264,7 @@ function setDim(){DIM=MONTHS.map((_,m)=>new Date(Y,m+1,0).getDate());}
 setDim();
 const BGC={"CO":"bco","CM":"bcm","AN":"ban","0":"bzero","0.5":"bh5","ZL":"bzl"};
 const VALID=["CO","CM","AN","0","0.5","ZL"];
-const WN=200,WD=52,WC=22,WT=22;
+const WN=200,WD=78,WC=22,WT=22;
 
 // Primii 33 de angajați au numere fixe (0-32). Datele de concediu sunt legate de aceste numere.
 const BASE_N=33;
@@ -304,7 +331,7 @@ function cloudSave(path,data,mgr){
   return window._fbUpdate(path,data,mgr).then(()=>showSaved('☁️ Salvat în cloud')).catch(e=>{
     showSaved(!denied(e)?'⚠ NU s-a salvat în cloud ('+(e.code||e.message)+')'
       :path==="angajati"?'⚠ Nesalvat: doar managerul poate modifica angajații':'⚠ Nesalvat: celula era deja completată',true);
-    if(mgr){empOv=JSON.parse(lastEmp)||{};setCur(JSON.parse(lastYear));buildEmp();rebuild();refresh();} // înapoi la datele din cloud
+    if(mgr){empOv=JSON.parse(lastEmp)||{};setCur(JSON.parse(lastYear));buildEmp();rebuild();refresh();if(mgr) renderEmpList();} // înapoi la datele din cloud
     console.warn(e);
   });
 }
@@ -333,7 +360,7 @@ function startApp(){
     empOv=data||{};
     lastEmp=JSON.stringify(data);empReady=true;
     buildEmp();rebuild();refresh();
-    if(document.getElementById("emodal").classList.contains("open")) renderEmpList();
+    if(document.getElementById("emodal").classList.contains("open")&&!coTyping()) renderEmpList();
   },cloudErr);
   setYear(Y);
 }
@@ -431,10 +458,24 @@ function onIn(inp){
   setColor(inp.closest('td'),n);
 }
 
+// ===== ZILE CO PE AN =====
+// Numărul stabilit de manager pentru anul Y, sau null dacă nu e completat (atunci nu se blochează nimic).
+function coTot(e){const v=e&&e["co"+Y];return typeof v==="number"?v:null;}
+function coLeft(e){const t=coTot(e);return t===null?null:+(t-calcAnn(e.id).co).toFixed(1);}
+function coFull(r){const left=coLeft(emp(r));return left!==null&&left<1;}
+function coAlert(r){
+  const e=emp(r);
+  document.getElementById("adesc").textContent=e.n+": "+coTot(e)+" zile CO în "+Y+", "+calcAnn(r).co+" deja completate.";
+  document.getElementById("amodal").classList.add("open");
+  document.getElementById("aok").focus();
+}
 function commit(inp){
   const m=+inp.dataset.m,r=+inp.dataset.r,d=+inp.dataset.d,ky=k(m,r,d);
   const n=nrm(inp.value);
   if(inp._done) return; // re-randarea scoate câmpul din pagină și declanșează încă un blur
+  if(n==="CO"&&S[ky]!=="CO"&&coFull(r)){
+    inp.value="";setColor(inp.closest('td'),null);coAlert(r);return;
+  }
   if(n){
     inp._done=true;
     setCell(ky,n,true); // ← se salvează imediat după editare
@@ -498,7 +539,7 @@ async function confirmPw(){
 let mgr=false,editId=null,empSave=Promise.resolve();
 function openEmp(){
   if(!mgr){openUnlockGlobal();pend={emp:true};return;}
-  editEmp(null);renderEmpList();
+  editEmp(null);closePaste();renderEmpList();
   document.getElementById("emodal").classList.add("open");
 }
 function closeEmp(){document.getElementById("emodal").classList.remove("open");mgr=false;lastOp=limit(empSave,10000).catch(()=>{}).then(()=>window._mgrLogout()).catch(()=>{});}
@@ -507,11 +548,92 @@ function renderEmpList(){
     const st=e.del?"Șters":hasLeft(e)?"Plecat":e.end?"Pleacă":e.start>today()?"Începe":"Activ";
     const act=e.del?`<button onclick="delEmp(${e.id},false)">Restaurează</button>`
       :`<button onclick="editEmp(${e.id})">Editează</button> <button onclick="editEmp(${e.id},true)">Plecare</button> <button class="btn-unlock" onclick="delEmp(${e.id},true)">Șterge</button>`;
-    return `<tr class="${e.del||hasLeft(e)?'gone':''}"><td class="ln">${esc(e.n)}</td><td>${esc(e.d)}</td><td>${fmtD(e.start)}</td><td>${fmtD(e.end)}</td><td>${st}</td><td>${act}</td></tr>`;
+    return `<tr class="${e.del||hasLeft(e)?'gone':''}"><td class="ln">${esc(e.n)}</td><td>${esc(e.d)}</td><td>${fmtD(e.start)}</td><td>${fmtD(e.end)}</td>${ro()?"":`<td>${e.del?"":`<input type="text" inputmode="decimal" class="coi" value="${coTot(e)??""}" data-id="${e.id}" aria-label="Zile CO ${esc(e.n)}" onblur="coBlur(this)" onkeydown="coKey(event,this)"/>`}</td>`}<td>${st}</td><td>${act}</td></tr>`;
   };
+  document.getElementById("cobar").style.display=ro()?"none":"";
+  document.getElementById("cobt").textContent="Zile CO "+Y+" pentru toți cei necompletați:";
   const rank=e=>e.del?2:hasLeft(e)?1:0;
-  document.getElementById("elist").innerHTML=`<table class="rt"><thead><tr><th class="ln">Nume</th><th>Dept</th><th>Angajat din</th><th>Nu mai lucrează din</th><th>Stare</th><th></th></tr></thead><tbody>`
+  document.getElementById("elist").innerHTML=`<table class="rt"><thead><tr><th class="ln">Nume</th><th>Dept</th><th>Angajat din</th><th>Nu mai lucrează din</th>${ro()?"":`<th>Zile CO ${Y}</th>`}<th>Stare</th><th></th></tr></thead><tbody>`
     +[...EMP].sort((a,b)=>rank(a)-rank(b)||a.id-b.id).map(row).join("")+`</tbody></table>`;
+}
+function coTyping(){const a=document.activeElement;return !!(a&&a.classList.contains("coi")&&a.dataset.id);}
+function coParse(s){ // "" = fără limită; undefined = greșit
+  s=s.trim().replace(",",".");
+  if(!s) return null;
+  return /^\d{1,2}(\.5)?$/.test(s)?+s:undefined;
+}
+function coBlur(inp){
+  if(!mgr) return;
+  const id=+inp.dataset.id,v=coParse(inp.value),err=document.getElementById("coerr");
+  if(v===undefined){err.textContent="Scrie un număr între 0 și 99.";inp.value=coTot(emp(id))??"";return;}
+  err.textContent="";
+  if(v!==coTot(emp(id))) saveCo({[id]:v});
+}
+function coKey(ev,inp){
+  if(ev.key==="Escape"){inp.value=coTot(emp(+inp.dataset.id))??"";inp.blur();}
+  if(ev.key!=="Enter") return;
+  ev.preventDefault();
+  const all=[...document.querySelectorAll("#elist .coi")],next=all[all.indexOf(inp)+1];
+  if(next){next.focus();next.select();} else inp.blur();
+}
+function fillCo(){
+  const v=coParse(document.getElementById("coall").value),err=document.getElementById("coerr");
+  if(v===null||v===undefined){err.textContent="Scrie un număr între 0 și 99.";return;}
+  err.textContent="";
+  const o={};EMP.forEach(e=>{if(!e.del&&!hasLeft(e)&&coTot(e)===null) o[e.id]=v;});
+  if(Object.keys(o).length){saveCo(o);renderEmpList();}
+}
+// ----- lipire din Excel -----
+let coNew={};
+function openPaste(){document.getElementById("cobox").classList.add("open");document.getElementById("cotxt").value="";previewCo();document.getElementById("cotxt").focus();}
+function closePaste(){document.getElementById("cobox").classList.remove("open");document.getElementById("cotxt").value="";document.getElementById("coprev").innerHTML="";coNew={};}
+// fără diacritice, cratime sau ordine: „Ion Popescu” = „POPESCU ION”
+function nameKey(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().split(/[^A-Z]+/).filter(Boolean).sort();}
+function coLine(line){
+  let cells=line.split(/\t|;/).map(s=>s.trim()).filter(Boolean);
+  if(cells.length===1){const m=cells[0].match(/^(.*\D)[\s,:-]+(\d+(?:[.,]\d+)?)$/);if(m) cells=[m[1].trim(),m[2]];}
+  const nums=cells.filter(c=>/^\d+([.,]\d+)?$/.test(c)),names=cells.filter(c=>/[a-zăâîșțşţ]{2}/i.test(c));
+  return {name:names.sort((a,b)=>b.length-a.length)[0]||"",num:nums.length?nums[nums.length-1].replace(/[.,]0+$/,""):null};
+}
+function findEmp(name){
+  const q=nameKey(name),list=EMP.filter(e=>!e.del).map(e=>({e,t:nameKey(e.n)}));
+  const same=list.filter(x=>x.t.join(" ")===q.join(" "));
+  if(same.length) return {e:same.length===1?same[0].e:null,many:same.length>1};
+  if(q.length<2) return {e:null};
+  const inc=(a,b)=>a.every(w=>b.includes(w)),near=list.filter(x=>x.t.length>1&&(inc(q,x.t)||inc(x.t,q)));
+  return {e:near.length===1?near[0].e:null,near:true,many:near.length>1};
+}
+function previewCo(){
+  const rows=document.getElementById("cotxt").value.split(/\r?\n/).filter(l=>l.trim()).map(l=>{
+    const p=coLine(l),v=p.num===null?null:coParse(p.num),f=p.name?findEmp(p.name):{e:null};
+    return {txt:p.name||l.trim(),num:p.num,v,...f};
+  });
+  const cnt={};rows.forEach(r=>{if(r.e) cnt[r.e.id]=(cnt[r.e.id]||0)+1;});
+  coNew={};
+  const html=rows.map(r=>{
+    let cls="bad",st;
+    if(r.num===null) st="Fără număr de zile, se ignoră";
+    else if(typeof r.v!=="number") st="Număr greșit, se ignoră";
+    else if(!r.e) st=r.many?"Se potrivește cu mai mulți angajați, se ignoră":"Nume negăsit, se ignoră";
+    else if(cnt[r.e.id]>1) st="Apare de mai multe ori, se ignoră";
+    else {coNew[r.e.id]=r.v;cls=r.near?"warn":"";st=r.near?"Nume asemănător, verifică":"OK";}
+    return `<tr class="${cls}"><td class="ln">${esc(r.txt)}</td><td class="ln">${r.e?esc(r.e.n):""}</td><td>${r.e?coTot(r.e)??"–":""}</td><td>${r.num===null?"":esc(r.num)}</td><td>${st}</td></tr>`;
+  }).join("");
+  const n=Object.keys(coNew).length,miss=EMP.filter(e=>!e.del&&!hasLeft(e)&&!(e.id in coNew));
+  document.getElementById("coprev").innerHTML=!rows.length?"":`<table class="rt"><thead><tr><th class="ln">Din Excel</th><th class="ln">Angajat găsit</th><th>Zile acum</th><th>Zile noi</th><th>Rezultat</th></tr></thead><tbody>${html}</tbody></table>`
+    +(miss.length?`<p><b>Nu sunt în listă și rămân neschimbați (${miss.length}):</b> ${miss.map(e=>esc(e.n)).join(", ")}</p>`:"<p><b>Toți angajații activi sunt în listă.</b></p>");
+  const b=document.getElementById("cosave");b.disabled=!n;b.textContent=n?"Salvează "+n+(n===1?" angajat":" angajați")+" pentru "+Y:"Salvează";
+}
+function savePaste(){
+  const o={};for(const [id,v] of Object.entries(coNew)) if(coTot(emp(+id))!==v) o[id]=v;
+  closePaste();
+  if(Object.keys(o).length){saveCo(o);renderEmpList();} else showSaved("Nicio schimbare");
+}
+function saveCo(o){
+  const up={},f="co"+Y;empOv={...empOv};
+  for(const [id,v] of Object.entries(o)){up["a"+id+"/"+f]=v;empOv["a"+id]={...empOv["a"+id],[f]:v};}
+  buildEmp();refresh();
+  empSave=Promise.all([empSave,cloudSave("angajati",up,true)]);
 }
 function editEmp(id,leave){
   editId=id;
@@ -540,28 +662,30 @@ function delEmp(id,del){
   if(editId===id) editEmp(null);
 }
 function putEmp(id,o){
+  o={...(empOv["a"+id]||{}),...o}; // păstrează zilele CO
   empOv={...empOv,["a"+id]:o};
   buildEmp();rebuild();refresh();renderEmpList();
-  empSave=cloudSave("angajati",{["a"+id]:o},true);
+  empSave=Promise.all([empSave,cloudSave("angajati",{["a"+id]:o},true)]);
 }
 
 function renderReport(){
   curM=12;
   const rows=flt(inYear());
   const tbl=document.getElementById("tbl");tbl.innerHTML="";tbl.style.width="";
-  let h=`<div class="rpt-sec"><div class="rpt-title">📊 Raport anual ${Y} (${rows.length} angajați)</div><div style="overflow-x:auto"><table class="rt"><thead><tr><th class="ln">Nume angajat</th><th>Dept</th>`;
+  let h=`<div class="rpt-sec"><div class="rpt-title">📊 Raport anual ${Y} (${rows.length} angajați)${ro()?"":` <button class="btn-emp" onclick="openEmp()">✏️ Completează zilele CO</button>`}</div><div style="overflow-x:auto"><table class="rt"><thead><tr><th class="ln">Nume angajat</th><th style="width:92px">Dept</th>`;
   MONTHS.forEach(mn=>h+=`<th style="font-size:7px">${mn.substring(0,3)}</th>`);
-  h+=`<th>CO</th><th>CM</th><th>AN</th><th>0</th><th>0.5</th><th>ZL</th><th style="color:#0d47a1">TOT</th></tr></thead><tbody>`;
-  let tco=0,tcm=0,tan=0,tnn=0,thf=0,tzl=0,ttot=0,mT=Array(12).fill(0);
+  h+=`${ro()?"":"<th>Zile CO<br>în curs</th>"}<th>CO</th>${ro()?"":"<th>Zile CO<br>rămase</th>"}<th>CM</th><th>AN</th><th>0</th><th>0.5</th><th>ZL</th><th style="color:#0d47a1">TOT</th></tr></thead><tbody>`;
+  let tcc=0,tcr=0,tco=0,tcm=0,tan=0,tnn=0,thf=0,tzl=0,ttot=0,mT=Array(12).fill(0);
   rows.forEach(x=>{
     const a=calcAnn(x.i);tco+=a.co;tcm+=a.cm;tan+=a.an;tnn+=a.nn;thf+=a.hf;tzl+=a.zl;ttot+=a.total;
     h+=`<tr><td class="ln">${esc(x.e.n)}${x.e.end?` <span class="left-tag">(${hasLeft(x.e)?"plecat":"pleacă"} din ${fmtD(x.e.end)})</span>`:""}</td><td style="text-align:center">${esc(x.e.d)}</td>`;
     for(let m=0;m<12;m++){const t=calcRow(m,x.i);mT[m]+=t.total;h+=`<td class="${t.total?'':'z'}">${t.total||""}</td>`;}
-    h+=`<td>${a.co||""}</td><td>${a.cm||""}</td><td>${a.an||""}</td><td>${a.nn||""}</td><td>${a.hf||""}</td><td>${a.zl||""}</td><td style="color:#0d47a1;font-weight:700">${a.total||""}</td></tr>`;
+    const cc=coTot(x.e),cr=coLeft(x.e);tcc+=cc||0;tcr+=cr||0;
+    h+=`${ro()?"":`<td>${cc??"–"}</td>`}<td>${a.co||""}</td>${ro()?"":`<td class="${cr!==null&&cr<0?"neg":""}" style="font-weight:700">${cr??"–"}</td>`}<td>${a.cm||""}</td><td>${a.an||""}</td><td>${a.nn||""}</td><td>${a.hf||""}</td><td>${a.zl||""}</td><td style="color:#0d47a1;font-weight:700">${a.total||""}</td></tr>`;
   });
   h+=`<tr class="tr2"><td class="ln">TOTAL</td><td></td>`;
   mT.forEach(t=>h+=`<td>${+t.toFixed(1)||""}</td>`);
-  h+=`<td>${tco}</td><td>${tcm}</td><td>${tan}</td><td>${tnn}</td><td>${+thf.toFixed(1)}</td><td>${tzl}</td><td>${+ttot.toFixed(1)}</td></tr></tbody></table></div></div>`;
+  h+=`${ro()?"":`<td>${+tcc.toFixed(1)}</td>`}<td>${tco}</td>${ro()?"":`<td>${+tcr.toFixed(1)}</td>`}<td>${tcm}</td><td>${tan}</td><td>${tnn}</td><td>${+thf.toFixed(1)}</td><td>${tzl}</td><td>${+ttot.toFixed(1)}</td></tr></tbody></table></div></div>`;
   h+=`<div class="rpt-sec" style="margin-top:.4rem"><div class="rpt-title">Totale pe lună</div><div style="overflow-x:auto"><table class="rt"><thead><tr><th class="ln">Luna</th><th>CO</th><th>CM</th><th>AN</th><th>0</th><th>0.5</th><th>ZL</th><th style="color:#0d47a1">TOTAL</th></tr></thead><tbody>`;
   let gc=0,gm=0,ga=0,gn=0,gh=0,gz=0,gt=0;
   MONTHS.forEach((mn,mm)=>{
@@ -580,12 +704,12 @@ function exportXL(){
     const dim=DIM[m];
     const rows2=[["Dept","Nume",...Array.from({length:dim},(_,i)=>i+1),"CO","CM","AN","0","0.5","ZL","TOT"]];
     inMonth(m).forEach(e=>{const r=e.id,row=[e.d,e.n];for(let d=1;d<=dim;d++) row.push(worksOn(e,iso(Y,m,d))&&S[k(m,r,d)]||"");const t=calcRow(m,r);row.push(t.co,t.cm,t.an,t.nn,t.hf,t.zl,t.total);rows2.push(row);});
-    const ws=XLSX.utils.aoa_to_sheet(rows2);ws["!cols"]=[{wch:8},{wch:32},...Array(dim).fill({wch:4}),...Array(7).fill({wch:5})];
+    const ws=XLSX.utils.aoa_to_sheet(rows2);ws["!cols"]=[{wch:18},{wch:32},...Array(dim).fill({wch:4}),...Array(7).fill({wch:5})];
     XLSX.utils.book_append_sheet(wb,ws,mn);
   });
-  const tot=[["Dept","Nume","Nu mai lucrează din",...MONTHS.map(x=>x.substring(0,3)),"CO","CM","AN","0","0.5","ZL","TOT"]];
-  inYear().forEach(e=>{const a=calcAnn(e.id);tot.push([e.d,e.n,fmtD(e.end),...MONTHS.map((_,m)=>calcRow(m,e.id).total),a.co,a.cm,a.an,a.nn,a.hf,a.zl,a.total]);});
-  const wt=XLSX.utils.aoa_to_sheet(tot);wt["!cols"]=[{wch:8},{wch:32},{wch:18},...Array(19).fill({wch:5})];
+  const tot=[["Dept","Nume","Nu mai lucrează din",...MONTHS.map(x=>x.substring(0,3)),...(ro()?["CO"]:["Zile CO în curs","CO","Zile CO rămase"]),"CM","AN","0","0.5","ZL","TOT"]];
+  inYear().forEach(e=>{const a=calcAnn(e.id);tot.push([e.d,e.n,fmtD(e.end),...MONTHS.map((_,m)=>calcRow(m,e.id).total),...(ro()?[a.co]:[coTot(e)??"",a.co,coLeft(e)??""]),a.cm,a.an,a.nn,a.hf,a.zl,a.total]);});
+  const wt=XLSX.utils.aoa_to_sheet(tot);wt["!cols"]=[{wch:18},{wch:32},{wch:18},...Array(ro()?19:21).fill({wch:5})];
   XLSX.utils.book_append_sheet(wb,wt,"Raport Anual");
   XLSX.writeFile(wb,"Calendar_Concedii_"+Y+".xlsx");
 }

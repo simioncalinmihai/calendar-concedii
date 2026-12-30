@@ -29,12 +29,12 @@ a.btn-an{font-size:10px;padding:2px 6px;border-radius:2px;border:1px solid #1565
 table{border-collapse:collapse;table-layout:fixed}
 thead th{position:sticky;top:0;z-index:4;background:#ccc;border:1px solid #777;font-weight:700;color:#111;overflow:hidden;padding:0;white-space:nowrap}
 th.cn{position:sticky;left:0;z-index:5;background:#ccc;width:200px;text-align:left;padding-left:4px;font-size:8px}
-th.cd{position:sticky;left:200px;z-index:5;background:#ccc;width:52px;text-align:left;padding-left:2px;font-size:8px}
+th.cd{position:sticky;left:200px;z-index:5;background:#ccc;width:78px;text-align:left;padding-left:2px;font-size:8px}
 th.ch{width:22px;text-align:center;font-size:7px;line-height:1.15;padding:1px 0}
 th.ct{width:22px;text-align:center;font-size:7px;padding:0}
 tbody td,tfoot td{border:1px solid #bbb;padding:0;height:16px;overflow:hidden;vertical-align:middle}
 td.cn{position:sticky;left:0;z-index:2;background:#fff;width:200px;font-size:8px;font-weight:700;padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid #bbb}
-td.cd{position:sticky;left:200px;z-index:2;background:#fff;width:52px;font-size:8px;padding-left:2px;border:1px solid #bbb}
+td.cd{position:sticky;left:200px;z-index:2;background:#fff;width:78px;font-size:8px;padding-left:2px;border:1px solid #bbb}
 td.ch{width:22px;text-align:center;border:1px solid #bbb;height:16px;overflow:hidden}
 td.cwe{background:#ddd!important}
 td.ct{width:22px;font-weight:700;font-size:8px;text-align:center;border:1px solid #bbb;padding:0;color:#111}
@@ -70,6 +70,7 @@ tfoot td.cd{background:#ccc;position:sticky;left:200px;z-index:2}
 .rt tr:nth-child(even) td{background:#f5f5f5}
 .rt .tr2 td{background:#bbdefb!important;color:#0d47a1!important;font-weight:700}
 .z{color:#ddd}
+.rt th.ln{width:200px}
 #gate{display:none}
 body.locked{background:#f5f5f5}
 body.locked .app,body.locked .mb{display:none}
@@ -118,6 +119,7 @@ body.locked #gate{display:flex;min-height:100vh;align-items:center;justify-conte
     <option value="TURBO">TURBO</option>
     <option value="DPF">DPF</option>
     <option value="CASETE">CASETE</option>
+    <option value="ZF-ServicePartner">ZF-ServicePartner</option>
   </select>
   <button onclick="clearF()">✕</button>
 </div>
@@ -189,7 +191,7 @@ const MONTHS=["Ianuarie","Februarie","Martie","Aprilie","Mai","Iunie","Iulie","A
 const DIM=[31,28,31,30,31,30,31,31,30,31,30,31];
 const BGC={"CO":"bco","CM":"bcm","AN":"ban","0":"bzero","0.5":"bh5","ZL":"bzl"};
 const VALID=["CO","CM","AN","0","0.5","ZL"];
-const WN=200,WD=52,WC=22,WT=22;
+const WN=200,WD=78,WC=22,WT=22;
 
 // Primii 33 de angajați au numere fixe (0-32). Datele de concediu sunt legate de aceste numere.
 const BASE_N=33;
@@ -401,7 +403,7 @@ function renderReport(){
   curM=12;
   const rows=vis();
   const tbl=document.getElementById("tbl");tbl.innerHTML="";tbl.style.width="";
-  let h=`<div class="rpt-sec"><div class="rpt-title">📊 Raport anual 2026 (${rows.length} angajați)</div><div style="overflow-x:auto"><table class="rt"><thead><tr><th class="ln">Nume angajat</th><th>Dept</th>`;
+  let h=`<div class="rpt-sec"><div class="rpt-title">📊 Raport anual 2026 (${rows.length} angajați)</div><div style="overflow-x:auto"><table class="rt"><thead><tr><th class="ln">Nume angajat</th><th style="width:92px">Dept</th>`;
   MONTHS.forEach(mn=>h+=`<th style="font-size:7px">${mn.substring(0,3)}</th>`);
   h+=`<th>CO</th><th>CM</th><th>AN</th><th>0</th><th>0.5</th><th>ZL</th><th style="color:#0d47a1">TOT</th></tr></thead><tbody>`;
   let tco=0,tcm=0,tan=0,tnn=0,thf=0,tzl=0,ttot=0,mT=Array(12).fill(0);
@@ -432,7 +434,7 @@ function exportXL(){
     const dim=DIM[m];
     const rows2=[["Dept","Nume",...Array.from({length:dim},(_,i)=>i+1),"CO","CM","AN","0","0.5","ZL","TOT"]];
     EMP.forEach((e,r)=>{const row=[e.d,e.n];for(let d=1;d<=dim;d++) row.push(S[k(m,r,d)]||"");const t=calcRow(m,r);row.push(t.co,t.cm,t.an,t.nn,t.hf,t.zl,t.total);rows2.push(row);});
-    const ws=XLSX.utils.aoa_to_sheet(rows2);ws["!cols"]=[{wch:8},{wch:32},...Array(dim).fill({wch:4}),...Array(7).fill({wch:5})];
+    const ws=XLSX.utils.aoa_to_sheet(rows2);ws["!cols"]=[{wch:18},{wch:32},...Array(dim).fill({wch:4}),...Array(7).fill({wch:5})];
     XLSX.utils.book_append_sheet(wb,ws,mn);
   });
   XLSX.writeFile(wb,"Calendar_Concedii_2026.xlsx");
